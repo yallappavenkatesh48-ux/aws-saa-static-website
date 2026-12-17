@@ -1,0 +1,40 @@
+
+What I am practicing
+In this lab, I am learning how IAM roles work in AWS and how we can use them to give permissions to AWS services.
+For example, if an EC2 instance needs to access files from an S3 bucket, we don't need to create access keys and store them on the server. Instead, we can create an IAM role and attach it to EC2.
+
+
+Creating an IAM Role
+I started by opening the AWS Console and navigating to IAM → Roles → Create role.
+While creating the role, I selected:
+
+- Trusted entity: AWS service
+- Service: EC2
+- Permissions: AmazonS3ReadOnlyAccess
+- Role name: EC2-S3-ReadOnly-Role
+After reviewing the settings, I created the role
+
+
+What I understood
+An IAM role has two important parts:
+
+1. Trust policy: Defines who can assume the role.
+2. Permissions policy: Defines what actions are allowed.
+In my example, EC2 is allowed to assume the role, and the role provides read-only access to S3.
+
+
+Attaching the Role to EC2
+The next step is to attach this role to an EC2 instance.
+Steps:
+
+1. Open the EC2 Console.
+2. Select the EC2 instance.
+3. Go to Actions → Security → Modify IAM role.
+4. Select the IAM role I created.
+5. Save the changes.
+Once attached, EC2 can use temporary credentials to access S3 based on the permissions assigned to the role.
+
+My Understanding
+The main thing I learned is that IAM roles help AWS services communicate securely without storing permanent credentials.
+For example, when an application running on EC2 needs to read files from S3, we can attach an IAM role with the required permissions instead of creating access keys.
+This also makes permission management easier and reduces security risks.
